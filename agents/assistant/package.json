@@ -1,0 +1,12 @@
+{
+  "name": "@tilde-project-template/assistant",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@trytilde/agent": "^0.0.14",
+    "@trytilde/iac": "^0.0.14",
+    "ai": "^6.0.280",
+    "zod": "^4.6.1"
+  }
+}
