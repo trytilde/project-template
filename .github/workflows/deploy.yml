@@ -1,0 +1,22 @@
+name: Deploy
+# Deploys the project's agents to Tilde on every push to main, as the deploy key in the
+# repository secret TILDE_API_KEY (`tilde api-keys create --team <team> --name github --stdout`).
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci || npm install
+      - run: npx tilde deploy
+        env:
+          # A deploy key has no login to take the server from.
+          TILDE_URL: https://api.trytilde.ai
+          TILDE_API_KEY: ${{ secrets.TILDE_API_KEY }}

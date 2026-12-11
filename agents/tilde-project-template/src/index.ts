@@ -1,6 +1,7 @@
 /**
  * An agent in one file: what Tilde's registry holds for it and how it runs. The folder is the
- * agent: `prompts/instructions.md` is its system prompt and `skills/` its skills.
+ * agent: `prompts/instructions.md` is its system prompt, and each folder of a `skills/` folder
+ * beside it (`skills/<name>/SKILL.md`) is a skill.
  *
  * `tilde deploy` from the project applies every agent under `agents/` and runs it hosted by
  * Tilde, on Tilde's managed inference. On a self-hosted Tilde name a connection of your own:
@@ -23,8 +24,8 @@ const currentTime = tool({
 });
 
 export const agent = defineAgent({
-  key: "assistant",
-  name: "Assistant",
+  key: "tilde-project-template",
+  name: "Tilde Project Template",
   description: "Answers questions for whoever asks.",
   model: "anthropic/claude-sonnet-5.5",
   capabilities: { threadRead: true, toolsInvoke: "all" },
