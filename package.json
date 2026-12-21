@@ -5,7 +5,7 @@
   "type": "module",
   "workspaces": ["agents/*"],
   "devDependencies": {
-    "@trytilde/cli": "^0.0.20",
+    "@trytilde/cli": "^0.0.33",
     "@types/node": "^26.6.12",
     "typescript": "^7.0.2"
   }
