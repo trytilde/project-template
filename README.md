@@ -40,10 +40,10 @@ billing.
 ## Deploy from GitHub
 
 `.github/workflows/deploy.yml` runs `tilde deploy` on every push to `main`, as a deploy key of
-your team. Make the key and store it as the repository's `TILDE_API_KEY` secret:
+your team. Make the key and store it as the repository's `TILDE_DEPLOY_KEY` secret:
 
 ```sh
-tilde api-keys create --team <team> --name github --stdout | gh secret set TILDE_API_KEY
+tilde api-keys create --team <team> --name github --stdout | gh secret set TILDE_DEPLOY_KEY
 ```
 
 Then push to `main`.
