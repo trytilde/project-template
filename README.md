@@ -9,12 +9,30 @@ agents/
     prompts/instructions.md   its system prompt
 ```
 
+## Choose who can chat
+
+The starter opens Tilde chat to the whole team. To restrict it, edit `channels` in the agent’s `src/index.ts` before deploying.
+Replace the example with an existing team member’s email.
+
+```ts
+channels: [{ access: { users: ["ada@example.com"] } }],
+```
+
+Set each external channel separately. On a public inbox, anyone who knows its address can message the agent.
+Read and write permissions control who manages the agent. They do not restrict chat.
+
+[Invite people](https://trytilde.ai/docs/identities/invitations) now or let Tilde prompt on first contact.
+If the agent needs personal tools, each person must approve their accounts and resend their message.
+Never make a channel public to fix a failed test.
+
 ## Start
 
 ```sh
 npm install
 tilde login
+tilde deploy --dry-run
 tilde deploy
+tilde agent channels tilde-project-template
 ```
 
 `tilde deploy` creates or updates every agent of the project and releases its code
