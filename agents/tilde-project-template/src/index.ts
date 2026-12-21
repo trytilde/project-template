@@ -30,6 +30,7 @@ export const agent = defineAgent({
   model: "anthropic/claude-sonnet-5.5",
   capabilities: { threadRead: true, toolsInvoke: "all" },
   concurrency: "queue",
+  // Public Tilde chat reaches the whole team. For named members, see the README.
   channels: [{ access: "public" }],
   tools: [currentTime],
 });
